@@ -14,6 +14,7 @@ module.exports = {
                 forest: '#30483b',
                 cream: '#fbf8f1',
                 clay: '#b9785d',
+                'clay-strong': '#8b5139',
                 gold: '#c8a66a',
             },
             fontFamily: {

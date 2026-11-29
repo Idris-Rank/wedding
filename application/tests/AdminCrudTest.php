@@ -146,4 +146,11 @@ class AdminCrudTest extends \PHPUnit\Framework\TestCase
         $this->assertStringContainsString("where('wedding_id', '=', \$wedding->id)", $command);
         $this->assertStringContainsString("Schedule::command('rsvp:retention')->daily()", $hooks);
     }
+
+    public function testAdminSidebarDoesNotShowInvitationPreviewCard()
+    {
+        $layout = file_get_contents(path('package').'admin'.DS.'views'.DS.'layout.blade.php');
+        $this->assertStringNotContainsString('Lihat hasil undangan seperti yang diterima tamu.', $layout);
+        $this->assertStringNotContainsString('Buka undangan', $layout);
+    }
 }
