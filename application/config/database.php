@@ -2,6 +2,10 @@
 
 defined('DS') or exit('No direct access.');
 
+$local = path('app').'config'.DS.'local'.DS.'database.php';
+$overrides = is_file($local) ? require $local : [];
+$mysql = isset($overrides['mysql']) && is_array($overrides['mysql']) ? $overrides['mysql'] : [];
+
 return [
     /*
     |--------------------------------------------------------------------------
@@ -55,13 +59,13 @@ return [
 
         'mysql' => [
             'driver' => 'mysql',
-            'host' => 'localhost',
-            'port' => '3306',
-            'database' => 'wedding',
-            'username' => 'root',
-            'password' => '123456',
-            'charset' => 'utf8',
-            'prefix' => '',
+            'host' => isset($mysql['host']) ? $mysql['host'] : (getenv('DB_HOST') ? getenv('DB_HOST') : 'localhost'),
+            'port' => isset($mysql['port']) ? $mysql['port'] : (getenv('DB_PORT') ? getenv('DB_PORT') : '3306'),
+            'database' => isset($mysql['database']) ? $mysql['database'] : (getenv('DB_DATABASE') ? getenv('DB_DATABASE') : 'wedding'),
+            'username' => isset($mysql['username']) ? $mysql['username'] : (getenv('DB_USERNAME') !== false ? getenv('DB_USERNAME') : ''),
+            'password' => isset($mysql['password']) ? $mysql['password'] : (getenv('DB_PASSWORD') !== false ? getenv('DB_PASSWORD') : ''),
+            'charset' => isset($mysql['charset']) ? $mysql['charset'] : 'utf8',
+            'prefix' => isset($mysql['prefix']) ? $mysql['prefix'] : '',
         ],
 
         'pgsql' => [

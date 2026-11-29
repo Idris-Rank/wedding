@@ -24,6 +24,33 @@ define('LF', "\n");
 // --------------------------------------------------------------
 require __DIR__ . DS . 'paths.php';
 
+// Load local environment values before framework configuration is read.
+$env_file = __DIR__ . DS . '.env';
+if (is_file($env_file) && is_readable($env_file)) {
+    foreach (file($env_file, FILE_IGNORE_NEW_LINES | FILE_SKIP_EMPTY_LINES) as $env_line) {
+        $env_line = trim($env_line);
+        if ($env_line === '' || strpos($env_line, '#') === 0 || strpos($env_line, '=') === false) {
+            continue;
+        }
+
+        list($env_name, $env_value) = explode('=', $env_line, 2);
+        $env_name = trim($env_name);
+        $env_value = trim($env_value);
+
+        if (!preg_match('/^[A-Z_][A-Z0-9_]*$/i', $env_name) || getenv($env_name) !== false) {
+            continue;
+        }
+
+        if (strlen($env_value) >= 2 && (($env_value[0] === '"' && substr($env_value, -1) === '"') || ($env_value[0] === "'" && substr($env_value, -1) === "'"))) {
+            $env_value = substr($env_value, 1, -1);
+        }
+
+        putenv($env_name . '=' . $env_value);
+        $_ENV[$env_name] = $env_value;
+    }
+}
+unset($env_file, $env_line, $env_name, $env_value);
+
 // --------------------------------------------------------------
 // Detect Worker Mode (FrankenPHP / RoadRunner)
 // --------------------------------------------------------------

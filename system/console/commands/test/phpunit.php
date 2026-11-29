@@ -16,11 +16,8 @@ define('LF', "\n");
 // Testing environment
 define('RAKIT_PHPUNIT_RUNNING', true);
 
-// PHPUnit 4.x turns E_DEPRECATED into test errors, and its own code and Prophecy
-// raise many on PHP 8.4+: even assertTrue(true) failed. Mute them, as the core
-// test bootstrap does.
-if (class_exists('PHPUnit_Framework_Error_Deprecated')) {
-    PHPUnit_Framework_Error_Deprecated::$enabled = false;
+if (class_exists('PHPUnit\\Framework\\Assert') && !class_exists('PHPUnit_Framework_Assert')) {
+    class_alias('PHPUnit\\Framework\\Assert', 'PHPUnit_Framework_Assert');
 }
 
 error_reporting(error_reporting() & ~E_DEPRECATED & ~E_USER_DEPRECATED);

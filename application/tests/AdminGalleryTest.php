@@ -4,7 +4,7 @@ namespace Application\Tests;
 
 defined('DS') or exit('No direct access.');
 
-class AdminGalleryTest extends \PHPUnit_Framework_TestCase
+class AdminGalleryTest extends \PHPUnit\Framework\TestCase
 {
     use \System\Testing\Http;
 
@@ -27,11 +27,14 @@ class AdminGalleryTest extends \PHPUnit_Framework_TestCase
     {
         $controller = file_get_contents(path('package').'admin'.DS.'controllers'.DS.'gallery.php');
 
-        $this->assertContains("image_path' => 'required|image|mimes:jpg,jpeg,png,webp|max:8192", $controller);
-        $this->assertContains("image_path' => 'nullable|image|mimes:jpg,jpeg,png,webp|max:8192", $controller);
-        $this->assertContains("'images/gallery'", $controller);
-        $this->assertContains('Wedding_Upload::remove($new_image', $controller);
-        $this->assertContains('if ($new_image) { Wedding_Upload::remove($gallery->image_path', $controller);
+        $this->assertStringContainsString("image_path' => 'required|image|mimes:jpg,jpeg,png,webp|max:8192", $controller);
+        $this->assertStringContainsString("image_path' => 'nullable|image|mimes:jpg,jpeg,png,webp|max:8192", $controller);
+        $this->assertStringContainsString("'images/gallery'", $controller);
+        $this->assertStringContainsString('Wedding_Upload::remove($new_image', $controller);
+        $this->assertStringContainsString('if ($new_image) { Wedding_Upload::remove($gallery->image_path', $controller);
+        $upload = file_get_contents(path('app').'libraries'.DS.'wedding'.DS.'upload.php');
+        $this->assertStringContainsString('$allowed[$directory][$extension]', $upload);
+        $this->assertStringContainsString('finfo(FILEINFO_MIME_TYPE)', $upload);
     }
 
     /**
@@ -45,9 +48,9 @@ class AdminGalleryTest extends \PHPUnit_Framework_TestCase
         $edit = file_get_contents(path('package').'admin'.DS.'views'.DS.'galleries'.DS.'edit.blade.php');
         $index = file_get_contents(path('package').'admin'.DS.'views'.DS.'galleries'.DS.'index.blade.php');
 
-        $this->assertContains('enctype="multipart/form-data"', $create);
-        $this->assertContains('gallery-preview', $create);
-        $this->assertContains('gallery-preview', $edit);
-        $this->assertContains("confirm('Hapus foto ini?')", $index);
+        $this->assertStringContainsString('enctype="multipart/form-data"', $create);
+        $this->assertStringContainsString('gallery-preview', $create);
+        $this->assertStringContainsString('gallery-preview', $edit);
+        $this->assertStringContainsString("confirm('Hapus foto ini?')", $index);
     }
 }

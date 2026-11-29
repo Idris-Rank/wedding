@@ -39,10 +39,10 @@ class Admin_Wedding_Controller extends Controller
     public function post_delete_media($field)
     {
         $wedding = Wedding::where('is_active', '=', 1)->order_by('id')->first();
-        if (!in_array($field, ['hero_image', 'bride_image', 'groom_image'])) { return Redirect::back(); }
+        if (!in_array($field, ['hero_image', 'bride_image', 'groom_image', 'audio_path'])) { return Redirect::back(); }
         $path = $wedding->{$field};
         DB::table('weddings')->where('id', '=', $wedding->id)->update([$field => null]);
-        Wedding_Upload::remove($path, ['images/wedding'], ['jpg', 'jpeg', 'png', 'webp']);
+        Wedding_Upload::remove($path, 'audio_path' === $field ? ['audio/wedding'] : ['images/wedding'], 'audio_path' === $field ? ['mp3', 'wav', 'ogg'] : ['jpg', 'jpeg', 'png', 'webp']);
         return Redirect::back()->with('admin_status', 'Media berhasil dihapus.');
     }
 }

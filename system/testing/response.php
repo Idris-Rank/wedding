@@ -8,6 +8,10 @@ use System\Arr;
 use System\Session;
 use System\URL;
 
+if (class_exists('PHPUnit\\Framework\\Assert') && !class_exists('PHPUnit_Framework_Assert')) {
+    class_alias('PHPUnit\\Framework\\Assert', 'PHPUnit_Framework_Assert');
+}
+
 class Response
 {
     /**

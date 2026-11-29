@@ -31,28 +31,8 @@
         "ext-openssl": "*"
     },
     "require-dev": {
-        "cweagans/composer-patches": "^1.7",
-        "phpunit/phpunit": "4.8.34"
-    },
-    "extra": {
-        "composer-exit-on-patch-failure": true,
-        "patches": {
-            "phpunit/phpunit-mock-objects": {
-                "Fix PHP 7 and 8 compatibility": "https://cdn.jsdelivr.net/gh/esyede/phpunit-patches/phpunit_mock_objects.patch"
-            },
-            "phpunit/php-file-iterator": {
-                "Fix PHP 8.1 compatibility": "https://cdn.jsdelivr.net/gh/esyede/phpunit-patches/phpunit_path_file_iterator.patch"
-            },
-            "phpunit/php-token-stream": {
-                "Fix PHP 8 compatibility": "https://cdn.jsdelivr.net/gh/esyede/phpunit-patches/phpunit_php_token_stream.patch"
-            },
-            "phpunit/phpunit": {
-                "Fix PHP 7 compatibility": "https://cdn.jsdelivr.net/gh/esyede/phpunit-patches/phpunit_php7.patch",
-                "Fix PHP 8 compatibility": "https://cdn.jsdelivr.net/gh/esyede/phpunit-patches/phpunit_php8.patch",
-                "Fix PHP 8.1 compatibility": "https://cdn.jsdelivr.net/gh/esyede/phpunit-patches/phpunit_php81.patch",
-                "Fix PHP 8.4 compatibility": "https://cdn.jsdelivr.net/gh/esyede/phpunit-patches/phpunit_php84.patch"
-            }
-        }
+        "phpunit/phpunit": "^10.5",
+        "symfony/yaml": "^7.4"
     },
     "scripts": {
         "post-create-project-cmd": [
@@ -60,11 +40,6 @@
         ]
     },
     "config": {
-        "audit": {
-            "ignore": [
-                "PKSA-z3gr-8qht-p93v"
-            ]
-        },
         "optimize-autoloader": true,
         "preferred-install": "dist",
         "allow-plugins": {

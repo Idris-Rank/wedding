@@ -4,18 +4,18 @@ namespace Application\Tests;
 
 defined('DS') or exit('No direct access.');
 
-class SecurityHighTest extends \PHPUnit_Framework_TestCase
+class SecurityHighTest extends \PHPUnit\Framework\TestCase
 {
     use \System\Testing\Http;
 
     public function testAdminRoutesRequireAdminRole()
     {
         $routes = file_get_contents(path('package').'admin'.DS.'routes.php');
-        $this->assertContains("['before' => 'auth|can:admin']", $routes);
+        $this->assertStringContainsString("['before' => 'auth|can:admin']", $routes);
 
         $gate = file_get_contents(path('app').'boot.php');
-        $this->assertContains("Gate::define('admin'", $gate);
-        $this->assertContains('!empty($user->is_admin)', $gate);
+        $this->assertStringContainsString("Gate::define('admin'", $gate);
+        $this->assertStringContainsString('!empty($user->is_admin)', $gate);
     }
 
     public function testAuthenticatedNonAdminCannotEnterAdminRoutes()
@@ -28,8 +28,8 @@ class SecurityHighTest extends \PHPUnit_Framework_TestCase
     public function testNonAdminLoginIsRejected()
     {
         $controller = file_get_contents(path('package').'admin'.DS.'controllers'.DS.'auth.php');
-        $this->assertContains('if ($user && !empty($user->is_admin))', $controller);
-        $this->assertContains('Auth::logout()', $controller);
+        $this->assertStringContainsString('if ($user && !empty($user->is_admin))', $controller);
+        $this->assertStringContainsString('Auth::logout()', $controller);
     }
 
     public function testMapUrlsRequireHttpScheme()
@@ -37,20 +37,20 @@ class SecurityHighTest extends \PHPUnit_Framework_TestCase
         $controller = file_get_contents(path('package').'admin'.DS.'controllers'.DS.'event.php');
         $view = file_get_contents(path('app').'views'.DS.'components'.DS.'wedding'.DS.'events.blade.php');
 
-        $this->assertContains("'match:/^https?:\\\\/\\\\//i'", $controller);
-        $this->assertContains("preg_match('/^https?:\\\\/\\\\//i'", $view);
+        $this->assertStringContainsString("'match:/^https?:\\\\/\\\\//i'", $controller);
+        $this->assertStringContainsString("preg_match('/^https?:\\\\/\\\\//i'", $view);
     }
 
     public function testDebuggerIsDisabledByDefault()
     {
         $debugger = file_get_contents(path('app').'config'.DS.'debugger.php');
-        $this->assertContains("'activate' => false", $debugger);
-        $this->assertContains("'debugbar' => false", $debugger);
+        $this->assertStringContainsString("'activate' => false", $debugger);
+        $this->assertStringContainsString("'debugbar' => false", $debugger);
     }
 
     public function testPublicRsvpPostIsRateLimited()
     {
         $controller = file_get_contents(path('app').'controllers'.DS.'theme.php');
-        $this->assertContains("csrf|throttle:10,1", $controller);
+        $this->assertStringContainsString("csrf|throttle:10,1", $controller);
     }
 }

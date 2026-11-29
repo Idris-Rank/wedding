@@ -63,10 +63,6 @@ class Seed_Default_Wedding_Data
                 ['wedding_id' => $wedding->id, 'image_path' => 'images/gallery-04.jpg', 'alt_text' => 'Cincin pernikahan', 'caption' => 'Cincin pernikahan', 'sort_order' => 4, 'is_visible' => true],
             ]);
 
-            $connection->table('wedding_gifts')->insert([
-                ['wedding_id' => $wedding->id, 'provider' => 'BCA', 'account_name' => 'Ratri Ayuningtyas', 'account_number' => '1234567890', 'sort_order' => 1, 'is_visible' => true],
-                ['wedding_id' => $wedding->id, 'provider' => 'DANA', 'account_name' => 'Jatmiko Pradana', 'account_number' => '081234567890', 'sort_order' => 2, 'is_visible' => true],
-            ]);
         });
     }
 

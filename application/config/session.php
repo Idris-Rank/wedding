@@ -95,7 +95,7 @@ return [
     |
     */
 
-    'secure' => false,
+    'secure' => !empty($_SERVER['HTTPS']) && strtolower((string) $_SERVER['HTTPS']) !== 'off',
 
     /*
     |--------------------------------------------------------------------------

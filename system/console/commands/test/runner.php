@@ -93,6 +93,7 @@ class Runner extends Command
 
         $verbose = has_cli_flag('v') || has_cli_flag('vv') || has_cli_flag('vvv') || has_cli_flag('verbose');
         $command .= $verbose ? ' --debug' : '';
+        $command .= ' --test-suffix=Test.php';
         $args = $this->arguments();
         $command .= $args ? ' '.$args : '';
 

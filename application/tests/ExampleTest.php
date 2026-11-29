@@ -4,12 +4,12 @@ namespace Application\Tests;
 
 defined('DS') or exit('No direct access.');
 
-class ExampleTest extends \PHPUnit_Framework_TestCase
+class ExampleTest extends \PHPUnit\Framework\TestCase
 {
     /**
      * Setup.
      */
-    public function setUp()
+    protected function setUp(): void
     {
         // ..
     }
@@ -17,7 +17,7 @@ class ExampleTest extends \PHPUnit_Framework_TestCase
     /**
      * Tear down.
      */
-    public function tearDown()
+    protected function tearDown(): void
     {
         // ..
     }

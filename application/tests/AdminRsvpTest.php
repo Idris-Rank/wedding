@@ -4,7 +4,7 @@ namespace Application\Tests;
 
 defined('DS') or exit('No direct access.');
 
-class AdminRsvpTest extends \PHPUnit_Framework_TestCase
+class AdminRsvpTest extends \PHPUnit\Framework\TestCase
 {
     /**
      * RSVP management must preserve the current admin UI contract.
@@ -15,9 +15,9 @@ class AdminRsvpTest extends \PHPUnit_Framework_TestCase
     {
         $view = file_get_contents(path('package').'admin'.DS.'views'.DS.'partials'.DS.'rsvps.blade.php');
 
-        $this->assertContains('rounded-lg', $view);
-        $this->assertContains('@if (count($rsvps))', $view);
-        $this->assertContains('Belum ada RSVP', $view);
-        $this->assertContains("confirm('Hapus RSVP ini?')", $view);
+        $this->assertStringContainsString('rounded-lg', $view);
+        $this->assertStringContainsString('@if (count($rsvps))', $view);
+        $this->assertStringContainsString('Belum ada RSVP', $view);
+        $this->assertStringContainsString("confirm('Hapus RSVP ini?')", $view);
     }
 }
