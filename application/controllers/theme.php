@@ -65,7 +65,17 @@ class Theme_Controller extends Controller
             'gifts' => $gifts,
         ];
 
-        return View::make('home', compact('wedding'));
+        $guest_name = Input::query('to');
+        $guest_name = is_string($guest_name) ? trim($guest_name) : '';
+        $validation = Validator::make(['name' => $guest_name], [
+            'name' => ['required', 'max:150', 'regex:/\A[^\p{Cc}]+\z/u'],
+        ]);
+
+        if ($validation->fails()) {
+            $guest_name = 'Tamu Undangan';
+        }
+
+        return View::make('home', compact('wedding', 'guest_name'));
     }
 
     protected function asset_or_null($asset, $type)

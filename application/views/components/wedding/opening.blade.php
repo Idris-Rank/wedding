@@ -7,7 +7,7 @@
         <h1 class="mt-5 break-words font-display text-5xl leading-none sm:text-7xl">{{ $wedding['bride'] }} <span class="text-gold">&amp;</span> {{ $wedding['groom'] }}</h1>
         <div class="mx-auto mt-7 h-px w-16 bg-gold/50"></div>
         <p class="mt-7 text-sm text-white/75">Kepada Yth. Bapak/Ibu/Saudara/i</p>
-        <p class="mt-1 font-display text-2xl italic text-white">Tamu Undangan</p>
+        <p class="mt-1 break-words font-display text-2xl italic text-white">{{ $guest_name }}</p>
         <button id="open-invitation" type="button" class="mt-9 min-h-12 rounded-full bg-gold px-8 py-3 text-xs font-bold uppercase tracking-[.2em] text-deep transition hover:bg-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-gold">Buka Undangan <span class="ml-2" aria-hidden="true">→</span></button>
         <p class="mx-auto mt-6 max-w-xs text-xs leading-5 text-white/70">Mohon maaf apabila terdapat kesalahan penulisan nama atau gelar.</p>
     </div>

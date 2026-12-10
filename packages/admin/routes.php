@@ -18,6 +18,7 @@ Route::group(['before' => 'auth|can:admin'], function () {
     Route::get('(:package)/gifts', 'admin::gift@index');
     Route::get('(:package)/gifts/create', 'admin::gift@create');
     Route::get('(:package)/gifts/(:num)/edit', 'admin::gift@edit');
+    Route::get('(:package)/invitations', 'admin::invitation@index');
     Route::get('(:package)/rsvps', 'admin::rsvp@index');
     Route::post('(:package)/wedding', ['before' => 'csrf', 'uses' => 'admin::wedding@update']);
     Route::post('(:package)/wedding/media/(:any)/delete', ['before' => 'csrf', 'uses' => 'admin::wedding@delete_media']);
@@ -30,5 +31,7 @@ Route::group(['before' => 'auth|can:admin'], function () {
     Route::post('(:package)/gifts', ['before' => 'csrf', 'uses' => 'admin::gift@store']);
     Route::post('(:package)/gifts/(:num)/update', ['before' => 'csrf', 'uses' => 'admin::gift@update']);
     Route::post('(:package)/gifts/(:num)/delete', ['before' => 'csrf', 'uses' => 'admin::gift@delete']);
+    Route::post('(:package)/invitations', ['before' => 'csrf', 'uses' => 'admin::invitation@import']);
+    Route::post('(:package)/invitations/(:num)/status', ['before' => 'csrf', 'uses' => 'admin::invitation@status']);
     Route::post('(:package)/rsvps/(:num)/delete', ['before' => 'csrf', 'uses' => 'admin::rsvp@delete']);
 });

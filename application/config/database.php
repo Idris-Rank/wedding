@@ -64,7 +64,7 @@ return [
             'database' => isset($mysql['database']) ? $mysql['database'] : (getenv('DB_DATABASE') ? getenv('DB_DATABASE') : 'wedding'),
             'username' => isset($mysql['username']) ? $mysql['username'] : (getenv('DB_USERNAME') !== false ? getenv('DB_USERNAME') : ''),
             'password' => isset($mysql['password']) ? $mysql['password'] : (getenv('DB_PASSWORD') !== false ? getenv('DB_PASSWORD') : ''),
-            'charset' => isset($mysql['charset']) ? $mysql['charset'] : 'utf8',
+            'charset' => isset($mysql['charset']) ? $mysql['charset'] : 'utf8mb4',
             'prefix' => isset($mysql['prefix']) ? $mysql['prefix'] : '',
         ],
 
