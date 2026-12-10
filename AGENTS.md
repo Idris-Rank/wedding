@@ -10,6 +10,8 @@ The skill is the shared project-specific development guidance for all coding age
 
 Do not assume this project is Laravel. Follow the Rakit conventions documented in the skill. Keep the skill path as the canonical shared source for project rules; tool-specific configuration may reference it but must not silently replace it.
 
+Shared project skills live in `.agents/skills/`.
+
 ## Task-Specific Skills
 
 Read the additional skill when the task matches its scope:
@@ -43,3 +45,15 @@ Read the additional skill when the task matches its scope:
 - Production incident diagnosis, mitigation, rollback, and postmortem: `.agents/skills/rakit-incident-response/SKILL.md`
 
 When a task spans multiple areas, read every applicable skill before editing. The shared skills supplement `rakit-project`; they do not replace it.
+
+## Design and UI Skills
+
+Read the relevant skills for design and style work alongside the Rakit skills for the implementation. Apply the project's Blade, Tailwind, and JavaScript conventions when using the design guidance.
+
+- UI/UX design, style audits, responsive layouts, and interface fixes. [ui-ux-pro-max](.agents/skills/ui-ux-pro-max/SKILL.md)
+- UI styling, accessible components, and Tailwind patterns. [ui-styling](.agents/skills/ui-styling/SKILL.md)
+- Design tokens, component states, and design system specifications. [design-system](.agents/skills/design-system/SKILL.md)
+- Visual design, logos, icons, social graphics, and routing between design skills. [design](.agents/skills/design/SKILL.md)
+- Brand voice, visual identity, style guides, and brand assets. [brand](.agents/skills/brand/SKILL.md)
+- Banners, covers, and hero graphics. [banner-design](.agents/skills/banner-design/SKILL.md)
+- HTML presentations, slide layouts, and visual storytelling. [slides](.agents/skills/slides/SKILL.md)
